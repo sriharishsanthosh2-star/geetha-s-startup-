@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geetha's Start-Up</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+*{
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bg-login-card{
+    background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.hidden-view{
+    display:none !important;
+}
+</style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+<!-- LOGIN PAGE -->
+<div id="loginView"
+class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden bg-login-card min-h-[580px] flex items-center">
+
+<div class="w-full max-w-md mx-8">
+
+<div class="mb-8 text-white">
+<h1 class="text-2xl font-bold">GEETHA'S START-UP</h1>
+<p class="text-sm">DIGITAL</p>
+</div>
+
+<div class="bg-white p-8 rounded-2xl shadow-lg">
+
+<div class="text-center mb-6">
+<h2 class="text-2xl font-bold text-gray-800">Agent Login</h2>
+<p class="text-gray-500 text-sm">Please enter your details</p>
+</div>
+
+
+<form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+
+<div class="mb-4">
+<label class="block text-sm mb-1">Username or Email</label>
+<input id="usernameInput" type="text"
+class="w-full border rounded-lg p-3"
+placeholder="Enter your name or email" required>
+</div>
+
+<div class="mb-4">
+<label class="block text-sm mb-1">Password</label>
+<input id="passwordInput" type="password"
+class="w-full border rounded-lg p-3"
+placeholder="Enter password" required>
+</div>
+
+<p id="loginMessage" class="text-sm text-red-600 mt-2 hidden"></p>
+
+<div class="text-right mb-4">
+<a href="#" id="forgotBtn"
+class="text-blue-600 text-sm hover:underline">
+Forgot password?
+</a>
+</div>
+
+<button
+class="w-full bg-gray-800 text-white py-3 rounded-lg hover:bg-black">
+Sign In
+</button>
+
+</form>
+
+<div class="text-center mt-6">
+<p class="text-sm">
+Are you new? <a href="create.html" class="text-blue-600 font-semibold hover:underline">Create an Account</a>
+</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- signup moved to create.html -->
+
+<!-- FORGOT PASSWORD PAGE -->
+<div id="forgotView" class="hidden-view w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+
+    <div class="text-center">
+        <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.343 17.657A8 8 0 1117.657 6.343 8 8 0 016.343 17.657z" />
+            </svg>
+        </div>
+
+        <h1 class="text-2xl font-semibold text-gray-900 mb-2">Forgot your password?</h1>
+        <p class="text-sm text-gray-500 mb-6">Enter your account email and we'll send instructions to reset your password.</p>
+    </div>
+
+    <form id="forgotForm" class="space-y-4" onsubmit="event.preventDefault(); handleForgotSubmit();">
+        <div>
+            <label for="forgotEmail" class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+            <input id="forgotEmail" type="email" required aria-required="true" placeholder="you@example.com" class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+        </div>
+
+        <button id="resetSubmitBtn" type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700">Send OTP</button>
+    </form>
+
+    <p id="forgotMessage" class="text-sm text-center text-green-600 mt-4 hidden"></p>
+
+    <div class="text-center mt-6 text-sm text-gray-500">
+        <a href="#" id="backLoginLink" class="text-indigo-600 font-semibold hover:underline">Back to login</a>
+    </div>
+
+</div>
+
+<!-- OTP ENTRY PAGE -->
+<div id="otpView" class="hidden-view w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+    <div class="text-center mb-4">
+        <h1 class="text-2xl font-semibold text-gray-900 mb-2">Enter OTP</h1>
+        <p class="text-sm text-gray-500">We sent a 6-digit OTP to your email. Enter it below.</p>
+    </div>
+
+    <form id="otpForm" onsubmit="event.preventDefault(); handleVerifyOtp();">
+        <div>
+            <label for="otpInput" class="block text-sm font-medium text-gray-700 mb-1">OTP</label>
+            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" required placeholder="123456" class="w-full border rounded-lg p-3 focus:outline-none" />
+        </div>
+
+        <p id="otpMessage" class="text-sm text-red-600 mt-2 hidden"></p>
+
+        <div class="mt-4">
+            <button id="verifyBtn" type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700">Verify OTP</button>
+        </div>
+    </form>
+
+    <div class="text-center mt-4">
+        <button id="resendBtn" class="text-sm text-blue-600 hover:underline hidden">Resend OTP</button>
+    </div>
+
+    <div class="text-center mt-6 text-sm text-gray-500">
+        <a href="#" id="backFromOtp" class="text-indigo-600 font-semibold hover:underline">Back to login</a>
+    </div>
+</div>
+
+<!-- RESET PASSWORD PAGE -->
+<div id="resetView" class="hidden-view w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+    <div class="text-center mb-4">
+        <h1 class="text-2xl font-semibold text-gray-900 mb-2">Set a new password</h1>
+        <p class="text-sm text-gray-500">Enter your new password below.</p>
+    </div>
+
+    <form id="resetForm" onsubmit="event.preventDefault(); handleResetPassword();">
+        <div class="mb-3">
+            <label for="newPassword" class="block text-sm mb-1">New Password</label>
+            <input id="newPassword" type="password" class="w-full border rounded-lg p-3" placeholder="New password" required />
+        </div>
+        <div class="mb-3">
+            <label for="confirmPassword" class="block text-sm mb-1">Confirm Password</label>
+            <input id="confirmPassword" type="password" class="w-full border rounded-lg p-3" placeholder="Confirm password" required />
+        </div>
+
+        <p id="resetMessage" class="text-sm text-red-600 mt-2 hidden"></p>
+
+        <button id="resetBtn" type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 mt-4">Reset Password</button>
+    </form>
+
+    <div class="text-center mt-6 text-sm text-gray-500">
+        <a href="#" id="backFromReset" class="text-indigo-600 font-semibold hover:underline">Back to login</a>
+    </div>
+</div>
+
+<script>
+
+const loginView = document.getElementById("loginView");
+const forgotView = document.getElementById("forgotView");
+const otpView = document.getElementById("otpView");
+const resetView = document.getElementById("resetView");
+
+document.getElementById("forgotBtn").addEventListener("click",function(e){
+    e.preventDefault();
+    loginView.classList.add("hidden-view");
+    forgotView.classList.remove("hidden-view");
+});
+
+document.getElementById("backLoginLink").addEventListener("click",function(e){
+    e.preventDefault();
+    stopAutoSend();
+    forgotView.classList.add("hidden-view");
+    loginView.classList.remove("hidden-view");
+});
+
+document.getElementById('backFromOtp').addEventListener('click', function(e){
+    e.preventDefault();
+    otpView.classList.add('hidden-view');
+    stopAutoSend();
+    loginView.classList.remove('hidden-view');
+});
+
+document.getElementById('backFromReset').addEventListener('click', function(e){
+    e.preventDefault();
+    resetView.classList.add('hidden-view');
+    stopAutoSend();
+    loginView.classList.remove('hidden-view');
+});
+
+document.getElementById('resendBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    resendOtp();
+});
+
+// auto-send state
+let __autoSend = { timer: null, remaining: 0 };
+
+function sendOtpRequest(email){
+    return fetch('http://localhost:3000/send-otp', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email })
+    }).then(r=>r.json()).catch(err=>({ ok:false, error: err.message }));
+}
+
+function startAutoSend(email, total=5, interval=2000){
+    stopAutoSend();
+    __autoSend.remaining = total;
+    const otpMsg = document.getElementById('otpMessage');
+    otpMsg.classList.remove('hidden');
+    otpMsg.classList.remove('text-red-600');
+    otpMsg.classList.add('text-green-600');
+    otpMsg.textContent = `Auto-sender active — sending ${total} OTP(s) to ${email}...`;
+
+    // send immediately then schedule rest
+    sendOtpRequest(email).then(data=>{
+        if(data && data.ok && data.previewUrl){
+            otpMsg.innerHTML += ` <a href="${data.previewUrl}" target="_blank" class="underline text-blue-600">(preview)</a>`;
+        }
+    }).catch(()=>{});
+
+    __autoSend.remaining -= 1;
+    if(__autoSend.remaining <= 0) return;
+
+    __autoSend.timer = setInterval(()=>{
+        if(__autoSend.remaining <= 0){ stopAutoSend(); return; }
+        sendOtpRequest(email).then(data=>{
+            if(data && data.ok && data.previewUrl){
+                const otpMsg = document.getElementById('otpMessage');
+                otpMsg.innerHTML = `Auto-sender active — ${__autoSend.remaining} left. <a href="${data.previewUrl}" target="_blank" class="underline text-blue-600">(preview)</a>`;
+            }
+        }).catch(()=>{});
+        __autoSend.remaining -= 1;
+    }, interval);
+}
+
+function stopAutoSend(){
+    if(__autoSend.timer){
+        clearInterval(__autoSend.timer);
+        __autoSend.timer = null;
+    }
+    __autoSend.remaining = 0;
+}
+
+function handleForgotSubmit(){
+    const emailEl = document.getElementById('forgotEmail');
+    const btn = document.getElementById('resetSubmitBtn');
+    const msg = document.getElementById('forgotMessage');
+    msg.classList.add('hidden');
+    emailEl.classList.remove('border-red-500');
+
+    if (!emailEl.checkValidity()) {
+        emailEl.focus();
+        emailEl.classList.add('border-red-500');
+        return;
+    }
+
+    const email = emailEl.value.trim();
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    // Immediately show OTP view and start the auto-sender so user is redirected fast
+    localStorage.setItem('resetEmail', email);
+    forgotView.classList.add('hidden-view');
+    otpView.classList.remove('hidden-view');
+    const otpMsg = document.getElementById('otpMessage');
+    otpMsg.classList.remove('hidden');
+    otpMsg.classList.remove('text-red-600');
+    otpMsg.classList.add('text-green-600');
+    otpMsg.textContent = `Sending OTP(s) to ${email}...`;
+    document.getElementById('resendBtn').classList.add('hidden');
+
+    // start auto-sender in background (total sends: 5, interval 2s)
+    startAutoSend(email, 5, 2000);
+
+    btn.disabled = false;
+    btn.textContent = original;
+
+}
+
+function handleVerifyOtp(){
+    const entered = document.getElementById('otpInput').value.trim();
+    const email = localStorage.getItem('resetEmail');
+    const msg = document.getElementById('otpMessage');
+    msg.classList.remove('hidden');
+
+    if(!email){
+        msg.textContent = 'No email found. Please start the flow again.';
+        return;
+    }
+
+    fetch('http://localhost:3000/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp: entered })
+    }).then(r=>r.json()).then(data=>{
+        if(data && data.ok){
+            // stop auto-sender when verified
+            stopAutoSend();
+            otpView.classList.add('hidden-view');
+            resetView.classList.remove('hidden-view');
+            msg.classList.add('hidden');
+            return;
+        }
+        if(data && data.error === 'mismatch'){
+            msg.textContent = 'Your OTP is incorrect please double check it.';
+        } else if(data && data.error === 'expired'){
+            msg.textContent = 'The OTP has expired. Please resend.';
+        } else {
+            msg.textContent = 'Your OTP is incorrect please double check it.';
+        }
+        document.getElementById('resendBtn').classList.remove('hidden');
+    }).catch(err=>{
+        console.error(err);
+        msg.textContent = 'Unable to verify OTP.';
+    });
+}
+
+function resendOtp(){
+    const email = localStorage.getItem('resetEmail');
+    if(!email){
+        alert('No email found. Please start the forgot-password flow again.');
+        return;
+    }
+    stopAutoSend();
+    const btn = document.getElementById('resendBtn');
+    btn.disabled = true;
+    sendOtpRequest(email).then(data=>{
+        btn.disabled = false;
+        const msg = document.getElementById('otpMessage');
+        msg.classList.remove('hidden');
+        msg.classList.remove('text-red-600');
+        msg.classList.add('text-green-600');
+        if(data && data.ok){
+            msg.textContent = `A new OTP was sent to ${email}.`;
+            if(data.previewUrl) msg.innerHTML += ` <a href="${data.previewUrl}" target="_blank" class="underline text-blue-600">(preview)</a>`;
+        } else {
+            msg.textContent = (data && data.error) ? data.error : 'Failed to resend OTP.';
+            msg.classList.remove('text-green-600');
+            msg.classList.add('text-red-600');
+        }
+        document.getElementById('resendBtn').classList.add('hidden');
+        setTimeout(()=>{ msg.classList.add('hidden'); msg.classList.remove('text-green-600'); msg.classList.add('text-red-600'); }, 4000);
+    }).catch(err=>{
+        console.error(err);
+        btn.disabled = false;
+        const msg = document.getElementById('otpMessage');
+        msg.classList.remove('hidden');
+        msg.classList.remove('text-green-600');
+        msg.classList.add('text-red-600');
+        msg.textContent = 'Unable to contact OTP server.';
+    });
+}
+
+function handleResetPassword(){
+    const newP = document.getElementById('newPassword').value;
+    const conf = document.getElementById('confirmPassword').value;
+    const msg = document.getElementById('resetMessage');
+    msg.classList.add('hidden');
+
+    if(newP.length < 6){
+        msg.classList.remove('hidden');
+        msg.textContent = 'Password must be at least 6 characters.';
+        return;
+    }
+    if(newP !== conf){
+        msg.classList.remove('hidden');
+        msg.textContent = 'Passwords do not match.';
+        return;
+    }
+
+    const accStr = localStorage.getItem('account');
+    const email = localStorage.getItem('resetEmail');
+    if(!accStr){
+        msg.classList.remove('hidden');
+        msg.textContent = 'No account found to update.';
+        return;
+    }
+    try{
+        const acc = JSON.parse(accStr);
+        if(acc.email !== email){
+            msg.classList.remove('hidden');
+            msg.textContent = 'Account email does not match.';
+            return;
+        }
+        acc.password = newP;
+        localStorage.setItem('account', JSON.stringify(acc));
+        // cleanup
+        localStorage.removeItem('resetOtp');
+        localStorage.removeItem('resetOtpExpiry');
+        localStorage.removeItem('resetEmail');
+
+        // go back to login with a success message
+        resetView.classList.add('hidden-view');
+        loginView.classList.remove('hidden-view');
+        const loginMsg = document.getElementById('loginMessage');
+        loginMsg.classList.remove('hidden');
+        loginMsg.textContent = 'Password updated. Please login with your new password.';
+    }catch(e){
+        console.error(e);
+        msg.classList.remove('hidden');
+        msg.textContent = 'Unable to update password.';
+    }
+}
+
+function handleLogin(){
+    const userInput = document.getElementById('usernameInput').value.trim();
+    const pass = document.getElementById('passwordInput').value;
+    const msg = document.getElementById('loginMessage');
+    msg.classList.add('hidden');
+
+    const accStr = localStorage.getItem('account');
+    if(!accStr){
+        msg.classList.remove('hidden');
+        msg.textContent = 'No account found. Please create an account.';
+        return;
+    }
+    try{
+        const acc = JSON.parse(accStr);
+        if((userInput === acc.name || userInput === acc.email) && pass === acc.password){
+            localStorage.setItem('isLoggedIn','true');
+            window.location.href = 'mainpage.html';
+            return;
+        }
+    }catch(e){
+        console.error(e);
+    }
+    msg.classList.remove('hidden');
+    msg.textContent = 'Invalid username/email or password.';
+}
+
+</script>
+
+</body>
+</html>
